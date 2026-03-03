@@ -23,8 +23,10 @@ commands:
                     connect() {
                         curl --location --request POST "https://public.sofy.ai/webagent-service/public/scheduled-runs/${SCHDEDULE_RUN_GUID}/execute" \
                         --header "x-sofy-web-auth-key: ${SUBS_KEY}" \
+                    }
                     connect
                 environment:
                     SUBS_KEY: <<parameters.subscription_key>>
                     SCHDEDULE_RUN_GUID: <<parameters.scheduled_run_guid>>
                 name: Run Schedule
+
