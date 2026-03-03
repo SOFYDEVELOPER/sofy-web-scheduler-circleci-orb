@@ -1,0 +1,30 @@
+# This code is licensed from CircleCI to the user under the MIT license.
+# See here for details: https://circleci.com/developer/orbs/licensing
+version: 2.1
+description: |
+    Orb allows CircleCI users to integrate Sofy.ai into their ci/cd pipeline.
+display:
+    home_url: https://sofy.ai/
+    source_url: https://github.com/SOFYDEVELOPER/sofy-web-scheduler-circleci-orb
+commands:
+    connect_sofy:
+        description: |
+            Run Schedule directly to Sofy Web from CircleCi for seamless testing
+        parameters:
+            subscription_key:
+                description: Your Sofy API key (found in sofy account settings)
+                type: string
+            scheduled_run_guid:
+                description: 'Unique identifier for the Schdeuler'        
+                type: string
+        steps:
+            - run:
+                command: |
+                    connect() {
+                        curl --location --request POST "https://public.sofy.ai/webagent-service/public/scheduled-runs/${SCHDEDULE_RUN_GUID}/execute" \
+                        --header "x-sofy-web-auth-key: ${SUBS_KEY}" \
+                    connect
+                environment:
+                    SUBS_KEY: <<parameters.subscription_key>>
+                    SCHDEDULE_RUN_GUID: <<parameters.scheduled_run_guid>>
+                name: Run Schedule
